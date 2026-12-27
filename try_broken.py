@@ -22,3 +22,11 @@ SPOILED = {
 missed = [name for name, line in SPOILED.items() if not problems(line)]
 print("original:", problems(C) or "fine")
 print(f"refused {len(SPOILED) - len(missed)} of {len(SPOILED)}", missed)
+
+# One-word slips: each word dropped, doubled, or swapped with the next one.
+W = C.split(" ")
+SLIPS = [W[:i] + W[i + 1:] for i in range(len(W))]
+SLIPS += [W[: i + 1] + W[i:] for i in range(len(W))]
+SLIPS += [W[:i] + [W[i + 1], W[i]] + W[i + 2:] for i in range(len(W) - 1)]
+passed = [" ".join(s) for s in SLIPS if not problems(" ".join(s))]
+print(f"refused {len(SLIPS) - len(passed)} of {len(SLIPS)} one-word slips", passed)

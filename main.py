@@ -13,11 +13,21 @@ COMPLAINT = (
     "I had just told the new pillowcase my stains were coffee "
     "when you climbed into bed and drooled right in front of her."
 )
-BEATS = ("new pillowcase", "stains were coffee", "you climbed into bed", "drooled", "in front of her.")
+# Every word belongs to a beat, so a word lost between two beats is noticed too.
+BEATS = (
+    "I had just told the new pillowcase",
+    " my stains were coffee",
+    " when you climbed into bed",
+    " and drooled right",
+    " in front of her.",
+)
 
 
 def problems(line):
     found = []
+    words = line.split()
+    if any(one == two for one, two in zip(words, words[1:])):
+        found.append("the pillow stutters")
     if not 1 <= len(line) <= LIMIT:
         found.append(f"{len(line)} characters, allowed 1 to {LIMIT}")
     if not line.isascii() or not line.isprintable():

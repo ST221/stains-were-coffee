@@ -15,4 +15,4 @@ MAKEFUN_OUTPUT_DIR=./demo python3 main.py
 python3 try_broken.py
 ```
 
-`main.py` checks the complaint and writes it to `demo/entry.txt`. `try_broken.py` spoils it in 16 ways and reports any copy that gets through. Standard library only.
+`main.py` checks the complaint and writes it to `demo/entry.txt`. `try_broken.py` spoils it in 16 ways, then drops, doubles and swaps every single word, and reports any copy that gets through. Standard library only.
